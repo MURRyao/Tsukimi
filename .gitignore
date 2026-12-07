@@ -17,6 +17,9 @@ build/
 # media are intentional, versioned site content.
 docs/*
 !docs/index.html
+!docs/site.css
+!docs/site.js
+!docs/translations.js
 !docs/media/
 !docs/media/**
 Tsukimi-AppIcon-macOS/

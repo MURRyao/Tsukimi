@@ -1,0 +1,11 @@
+// Add a language here and an option with the same code in index.html.
+window.tsukimiTranslations = {
+  en: {
+    navLabel: 'Navigation', navFeatures: 'Features', navRequirements: 'Requirements', language: 'Language',
+    eyebrow: 'A little app for macOS', heroCopy: 'Screenshots close by. Desktop clear.', heroDescription: 'Select an area, keep the capture on your shelf, and drag it wherever you need it.', download: 'Download for macOS ↗', discover: 'Discover more ↓', version: 'For macOS 14.0 and later', heroBottom: 'Capture. Keep. Share.',
+    captureLabel: '01 / Capture', captureTitle: 'The right moment, in one move.', captureCopy: 'Press Control + Option + S and select an area of your screen. Your capture appears on the shelf, keeping your desktop clear.',
+    shelfLabel: '02 / Shelf', shelfTitle: 'Everything within reach.', shelfCopy: 'The shelf appears at the top of your screen. Drag a capture into another app, pin it, or delete it when you are done.', shelfAlt: 'Tsukimi Shelf with screenshots', shelfCaption: 'Your screenshots, close at hand',
+    detailsLabel: '03 / Features', detailsTitle: 'Designed for your workflow.', f1Title: 'Quick access', f1Copy: 'Show or hide the shelf with Control + Option + B. Tsukimi is also available from the menu bar.', f2Title: 'Temporary or important', f2Copy: 'Unpinned captures are cleaned up automatically. Pin the ones you want to keep until you delete them.', f3Title: 'Easy to share', f3Copy: 'Drag images into other apps, or optionally copy them to the clipboard when you capture.', f4Title: 'Local and quiet', f4Copy: 'Captures stay on your Mac and are not uploaded to the cloud. The shelf can hide itself when you do not need it.',
+    requirementsLabel: '04 / Get started', requirementsTitle: 'Ready to clear your desktop?', releases: 'View releases ↗', requirementsSubtitle: 'System requirements', req1: 'macOS 14.0 or later', req2: 'Screen Recording permission to capture screenshots', permission: 'If capture does not work, allow Tsukimi to record your screen in your privacy settings and restart the app.', early: 'Tsukimi is in early development. Find the latest builds and installation information on the GitHub releases page.'
+  }
+};
