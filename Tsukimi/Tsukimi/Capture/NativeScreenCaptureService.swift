@@ -68,12 +68,18 @@ final class NativeScreenCaptureService: ScreenCaptureService {
         let filter = SCContentFilter(display: display, excludingWindows: [])
         let config = SCStreamConfiguration()
         let intersection = display.frame.intersection(captureRect)
+        guard !intersection.isNull, intersection.width > 0, intersection.height > 0 else {
+            throw ScreenCaptureError.nativeCaptureFailed
+        }
         config.sourceRect = CGRect(
             x: intersection.minX - display.frame.minX,
             y: intersection.minY - display.frame.minY,
             width: intersection.width,
             height: intersection.height
         )
+        let pixelScale = CGFloat(filter.pointPixelScale)
+        config.width = max(1, Int((intersection.width * pixelScale).rounded()))
+        config.height = max(1, Int((intersection.height * pixelScale).rounded()))
 
         let outputImage = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
         guard let pngData = NSBitmapImageRep(cgImage: outputImage).representation(using: .png, properties: [:]) else {
@@ -82,7 +88,7 @@ final class NativeScreenCaptureService: ScreenCaptureService {
 
         let outputURL = try storage.makeScreenshotFileURL()
         try pngData.write(to: outputURL, options: .atomic)
-        let scale = rect.width > 0 ? CGFloat(outputImage.width) / rect.width : 1
+        let scale = CGFloat(outputImage.width) / intersection.width
 
         return ScreenCaptureResult(
             fileURL: outputURL,
